@@ -1,0 +1,13 @@
+# Working / reference files (not part of the deployed site)
+temporary screenshots/
+blabliblulife.com_.png
+
+# Dependencies
+node_modules/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

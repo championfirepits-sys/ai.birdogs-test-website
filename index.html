@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AI.birdogs — Qualified B2B Lead Generation</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          brand: {
+            red:     '#cf2028',
+            redDeep: '#a8141b',
+            redInk:  '#7a0d12',
+            cream:   '#f4eee5',
+            paper:   '#fbf6ec',
+            line:    '#e6dfcd',
+            ink:     '#0a0708',
+            orange:  '#F39200',
+          }
+        },
+        fontFamily: {
+          display: ['"Bebas Neue"', 'Impact', 'sans-serif'],
+          body:    ['Archivo', 'Helvetica', 'Arial', 'sans-serif'],
+        },
+      }
+    }
+  }
+</script>
+<style>
+  :root{
+    --brand-red:#cf2028;
+    --brand-red-deep:#a8141b;
+    --brand-red-ink:#7a0d12;
+    --brand-cream:#f4eee5;
+    --brand-paper:#fbf6ec;
+    --brand-line:#e6dfcd;
+    --brand-ink:#0a0708;
+    --brand-orange:#F39200;
+  }
+  html,body{ font-family:'Archivo','Helvetica','Arial',sans-serif; color:#0a0708; -webkit-font-smoothing:antialiased; }
+  .font-display{ font-family:'Bebas Neue','Impact',sans-serif; letter-spacing:.01em; }
+  .heading-tight{ line-height:.88; letter-spacing:0; }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  .marquee-track{ animation: marquee 32s linear infinite; }
+
+  .hero-clip { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 28px)); }
+
+  details > summary { list-style:none; cursor:pointer; }
+  details > summary::-webkit-details-marker { display:none; }
+  details[open] .faq-icon{ transform: rotate(45deg); }
+  .faq-icon{ transition: transform .25s ease; }
+
+  .pcard{ transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+  .pcard:hover{ transform: translateY(-4px); box-shadow: 0 18px 30px -12px rgba(207,32,40,.28); }
+
+  .outro {
+    font-size: clamp(72px, 16vw, 240px);
+    line-height: .82;
+    letter-spacing: -.01em;
+  }
+
+  .grain { position: relative; }
+  .grain::after{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.07; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  .tab-on{ position:relative; }
+  .tab-on::after{
+    content:""; position:absolute; left:0; right:0; bottom:-10px; height:3px; background:#cf2028;
+  }
+
+  body::-webkit-scrollbar { width:.4em; }
+  body::-webkit-scrollbar-thumb { background-color:#cf2028; border-radius:15px; }
+  body::-webkit-scrollbar-track { background-color:#ffe8e9; }
+
+  .btn-primary{
+    background:#0a0708; color:#fff; padding:14px 28px; font-family:'Bebas Neue',sans-serif;
+    font-size: 18px; letter-spacing:.06em;
+    transition: transform .2s ease, background .2s ease;
+    display:inline-block;
+  }
+  .btn-primary:hover{ background:#cf2028; transform: translateY(-2px); }
+  .btn-ghost{
+    border:2px solid #fff; color:#fff; padding:13px 26px; font-family:'Bebas Neue',sans-serif;
+    font-size: 17px; letter-spacing:.06em; transition: background .2s, color .2s;
+    display:inline-block;
+  }
+  .btn-ghost:hover{ background:#fff; color:#cf2028; }
+  .btn-red{
+    background:#cf2028; color:#fff; padding:14px 28px; font-family:'Bebas Neue',sans-serif;
+    font-size: 18px; letter-spacing:.06em;
+    transition: transform .2s ease, background .2s ease;
+    display:inline-block;
+  }
+  .btn-red:hover{ background:#0a0708; transform: translateY(-2px); }
+
+  .sticker {
+    background:#0a0708; color:#fff; transform: rotate(-6deg);
+    box-shadow: 4px 4px 0 #cf2028;
+  }
+
+  .num-tag{
+    display:inline-grid; place-items:center; width:36px; height:36px;
+    background:#cf2028; color:#fff; font-family:'Bebas Neue',sans-serif;
+    font-size:22px; line-height:1; letter-spacing:.05em;
+  }
+
+  .key-pop{ transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  .pcard:hover .key-pop{ transform: translate(6px,-6px) rotate(8deg); }
+
+  /* logo on red — invert orange parts to white-ish so it reads against red */
+  .logo-on-red { filter: brightness(0) invert(1); }
+</style>
+</head>
+<body class="bg-white text-brand-ink">
+
+<!-- TOP PROMO BAR -->
+<div class="bg-brand-ink text-white text-[12px] tracking-[.14em]">
+  <div class="max-w-[1440px] mx-auto px-5 h-9 flex items-center justify-between">
+    <div class="hidden md:flex items-center gap-4 opacity-80">
+      <a href="#" aria-label="LinkedIn" class="hover:opacity-100">LI</a>
+      <a href="#" aria-label="X"        class="hover:opacity-100">X</a>
+      <a href="#" aria-label="YouTube"  class="hover:opacity-100">YT</a>
+    </div>
+    <div class="flex-1 text-center font-medium">
+      NOW BOOKING Q3 PILOTS &nbsp;&middot;&nbsp; 14&#8209;DAY FIT GUARANTEE &nbsp;&middot;&nbsp; NO LONG&#8209;TERM CONTRACTS
+    </div>
+    <div class="hidden md:flex items-center gap-3 opacity-80">
+      <a href="#" class="hover:opacity-100">SIGN IN</a>
+      <span>&middot;</span>
+      <a href="#" class="hover:opacity-100">BOOK A CALL</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="sticky top-0 z-40 bg-white border-b border-black/5">
+  <div class="max-w-[1440px] mx-auto px-5 h-[76px] flex items-center justify-between gap-6">
+    <a href="#" class="flex items-center gap-2 leading-none">
+      <img src="/brand%20assets/AI_birdogs_logo.png" alt="AI.birdogs" class="h-12 md:h-14 w-auto" />
+    </a>
+
+    <nav class="hidden lg:flex items-center gap-8 text-[13px] tracking-[.18em] font-bold uppercase">
+      <a href="#how" class="hover:text-brand-red">How It Works</a>
+      <a href="#pilots" class="hover:text-brand-red">Pilot Programs</a>
+      <a href="#cases" class="hover:text-brand-red">Case Studies</a>
+      <a href="#faq" class="hover:text-brand-red">FAQ</a>
+      <a href="#" class="hover:text-brand-red">Pricing</a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a href="#" class="hidden md:inline text-[13px] tracking-[.16em] uppercase font-bold hover:text-brand-red">Sign In</a>
+      <a href="#" class="btn-red">Book A Pilot &rarr;</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero" class="relative grain hero-clip overflow-hidden" style="background:linear-gradient(180deg,#cf2028 0%,#a8141b 100%);">
+  <div id="hero-dots" class="pointer-events-none absolute inset-0 z-0" aria-hidden="true"></div>
+  <div class="relative z-10 max-w-[1440px] mx-auto px-5 py-14 md:py-20 grid md:grid-cols-12 gap-8 items-center">
+    <div class="md:col-span-6 text-white relative z-10">
+      <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/30 px-3 py-1.5 rounded-full text-[11px] tracking-[.22em] font-semibold uppercase mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-white"></span> Done-for-you outbound &middot; Powered by AI
+      </div>
+
+      <h1 class="font-display heading-tight text-[80px] md:text-[136px]">
+        STOP CHASING<br/>LEADS.
+      </h1>
+      <div class="font-display text-[36px] md:text-[52px] mt-2 leading-none">
+        LET <span class="text-brand-cream/90">THE DOGS</span> FETCH.
+      </div>
+
+      <p class="mt-5 text-white/90 text-[15px] max-w-md leading-relaxed">
+        AI.birdogs is the done-for-you B2B lead engine that hunts the right buyers, warms them up, and drops sales-ready meetings on your calendar.
+      </p>
+
+      <div class="mt-6 flex items-center gap-3">
+        <span class="inline-flex items-center gap-2 bg-white text-brand-red font-bold text-xs tracking-[.2em] uppercase px-3 py-1.5">
+          + 14-Day Fit Guarantee
+        </span>
+      </div>
+
+      <div class="mt-7 flex items-end gap-5">
+        <div>
+          <div class="text-[11px] tracking-[.22em] uppercase opacity-70">Pilot from</div>
+          <div class="font-display text-[68px] md:text-[80px] leading-none">$1,490</div>
+        </div>
+        <a href="#pilots" class="btn-primary mb-3">Book A Pilot &rarr;</a>
+      </div>
+
+      <div class="mt-6 flex items-center gap-5 text-[11px] tracking-[.22em] uppercase opacity-90">
+        <span>&#9733; 12,400+ MEETINGS BOOKED</span>
+        <span class="hidden md:inline">&middot; 9/10 PILOTS RENEW</span>
+      </div>
+    </div>
+
+    <div class="md:col-span-6 relative">
+      <div class="relative bg-white text-brand-ink p-6 md:p-7 shadow-[0_30px_60px_-30px_rgba(0,0,0,.45)]">
+        <div class="text-[11px] tracking-[.22em] uppercase font-bold text-brand-red mb-4">Live Pipeline &middot; Last 30 Days</div>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-3 p-3 bg-brand-cream border border-brand-line">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 grid place-items-center bg-brand-red/15 font-bold text-brand-red font-display text-xl">M</div>
+              <div class="min-w-0">
+                <div class="text-[13px] font-bold truncate">Maya Chen &middot; VP Sales, Northpine</div>
+                <div class="text-[11px] text-brand-ink/60 truncate">Demo booked &middot; 250&ndash;500 employees &middot; SaaS</div>
+              </div>
+            </div>
+            <span class="shrink-0 text-[10px] tracking-[.18em] font-bold px-2 py-1 bg-brand-ink text-white">QUALIFIED</span>
+          </div>
+          <div class="flex items-center justify-between gap-3 p-3 bg-brand-cream border border-brand-line">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 grid place-items-center bg-brand-red/15 font-bold text-brand-red font-display text-xl">R</div>
+              <div class="min-w-0">
+                <div class="text-[13px] font-bold truncate">Raj Patel &middot; Head of RevOps, Lumen</div>
+                <div class="text-[11px] text-brand-ink/60 truncate">Demo booked &middot; 1k+ &middot; FinTech</div>
+              </div>
+            </div>
+            <span class="shrink-0 text-[10px] tracking-[.18em] font-bold px-2 py-1 bg-brand-red text-white">FETCHED</span>
+          </div>
+          <div class="flex items-center justify-between gap-3 p-3 bg-brand-cream border border-brand-line">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 grid place-items-center bg-brand-red/15 font-bold text-brand-red font-display text-xl">S</div>
+              <div class="min-w-0">
+                <div class="text-[13px] font-bold truncate">Sara Holland &middot; CMO, Beacon Health</div>
+                <div class="text-[11px] text-brand-ink/60 truncate">Pricing call &middot; 500&ndash;1k &middot; Healthcare</div>
+              </div>
+            </div>
+            <span class="shrink-0 text-[10px] tracking-[.18em] font-bold px-2 py-1 bg-brand-ink text-white">QUALIFIED</span>
+          </div>
+          <div class="flex items-center justify-between gap-3 p-3 bg-brand-cream border border-brand-line">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-9 h-9 grid place-items-center bg-brand-red/15 font-bold text-brand-red font-display text-xl">D</div>
+              <div class="min-w-0">
+                <div class="text-[13px] font-bold truncate">Dev Mehta &middot; Procurement, Atlas Mfg</div>
+                <div class="text-[11px] text-brand-ink/60 truncate">Discovery &middot; 2k+ &middot; Industrial</div>
+              </div>
+            </div>
+            <span class="shrink-0 text-[10px] tracking-[.18em] font-bold px-2 py-1 bg-brand-red text-white">FETCHED</span>
+          </div>
+        </div>
+
+        <div class="mt-5 pt-5 border-t border-brand-line flex items-center justify-between">
+          <div>
+            <div class="text-[11px] tracking-[.18em] uppercase font-bold text-brand-ink/60">This Month</div>
+            <div class="font-display text-4xl">42 MEETINGS</div>
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] tracking-[.18em] uppercase font-bold text-brand-ink/60">Show Rate</div>
+            <div class="font-display text-4xl text-brand-red">87%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute -top-4 -right-3 md:-right-4 sticker w-[120px] h-[120px] grid place-items-center text-center font-display text-2xl leading-tight">
+        $1.4M<br/>PIPE/MO
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO MARQUEE -->
+<div class="bg-white border-b border-black/5 py-6 overflow-hidden">
+  <div class="max-w-[1440px] mx-auto px-5 mb-3">
+    <div class="text-center text-[11px] tracking-[.28em] uppercase font-bold text-brand-ink/55">&mdash; Trusted By Revenue Teams At &mdash;</div>
+  </div>
+  <div class="flex marquee-track gap-14 whitespace-nowrap font-display text-[30px] md:text-[36px] tracking-[.06em] text-brand-ink/45">
+    <span>NORTHPINE</span><span class="text-brand-red">&#9733;</span>
+    <span>LUMEN CAPITAL</span><span class="text-brand-red">&#9733;</span>
+    <span>BEACON HEALTH</span><span class="text-brand-red">&#9733;</span>
+    <span>ATLAS MFG</span><span class="text-brand-red">&#9733;</span>
+    <span>CRESTA LABS</span><span class="text-brand-red">&#9733;</span>
+    <span>FOXGLOVE</span><span class="text-brand-red">&#9733;</span>
+    <span>HATCHWORK</span><span class="text-brand-red">&#9733;</span>
+    <span>NORTHPINE</span><span class="text-brand-red">&#9733;</span>
+    <span>LUMEN CAPITAL</span><span class="text-brand-red">&#9733;</span>
+    <span>BEACON HEALTH</span><span class="text-brand-red">&#9733;</span>
+    <span>ATLAS MFG</span><span class="text-brand-red">&#9733;</span>
+    <span>CRESTA LABS</span><span class="text-brand-red">&#9733;</span>
+    <span>FOXGLOVE</span><span class="text-brand-red">&#9733;</span>
+    <span>HATCHWORK</span><span class="text-brand-red">&#9733;</span>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="bg-white py-16 md:py-20">
+  <div class="max-w-[1440px] mx-auto px-5">
+    <div class="flex items-end justify-between gap-6 mb-10">
+      <div>
+        <div class="text-[11px] tracking-[.28em] uppercase text-brand-red font-bold mb-3">&#9733; How The Dogs Work</div>
+        <h2 class="font-display text-[56px] md:text-[88px] heading-tight">FROM COLD LIST<br/>TO BOOKED MEETING<br/>IN 14 DAYS.</h2>
+      </div>
+      <a href="#pilots" class="hidden md:inline-block text-[12px] tracking-[.22em] uppercase font-bold border-b-2 border-brand-red pb-1 hover:text-brand-red">See Pilots &rarr;</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 md:gap-6">
+      <div class="pcard p-6 bg-brand-cream border border-brand-line">
+        <div class="num-tag mb-5">01</div>
+        <div class="font-display text-3xl tracking-wider mb-2">SNIFF OUT THE ICP</div>
+        <p class="text-[14px] text-brand-ink/70 leading-relaxed">A 60-min call. We translate fit into 40+ AI signals: tech stack, hiring patterns, funding, intent, role moves.</p>
+      </div>
+      <div class="pcard p-6 bg-brand-cream border border-brand-line">
+        <div class="num-tag mb-5">02</div>
+        <div class="font-display text-3xl tracking-wider mb-2">FETCH THE PROSPECTS</div>
+        <p class="text-[14px] text-brand-ink/70 leading-relaxed">Our AI sweeps 250M+ contacts daily, scoring every record. Only the top 2% enter your sequence.</p>
+      </div>
+      <div class="pcard p-6 bg-brand-cream border border-brand-line">
+        <div class="num-tag mb-5">03</div>
+        <div class="font-display text-3xl tracking-wider mb-2">BARK, BUT POLITELY</div>
+        <p class="text-[14px] text-brand-ink/70 leading-relaxed">Multi-channel outreach personalized with a real research note &mdash; not "Hi {firstName}".</p>
+      </div>
+      <div class="pcard p-6 bg-brand-ink text-white border border-brand-ink relative overflow-hidden">
+        <div class="num-tag mb-5">04</div>
+        <div class="font-display text-3xl tracking-wider mb-2">DROP IT ON YOUR CALENDAR</div>
+        <p class="text-[14px] text-white/75 leading-relaxed">A real human SDR runs a 5-point fit check. You only see qualified meetings.</p>
+        <div class="key-pop absolute top-4 right-4 text-brand-red text-3xl">&#128273;</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="bg-brand-ink text-white py-4 overflow-hidden border-y border-white/10">
+  <div class="flex marquee-track gap-12 whitespace-nowrap font-display text-2xl tracking-[.2em]">
+    <span>&middot; BOOKED MEETINGS</span><span class="text-brand-red">&#9733;</span>
+    <span>&middot; NOT JUST LISTS</span><span class="text-brand-red">&#9733;</span>
+    <span>&middot; HUMAN-QUALIFIED</span><span class="text-brand-red">&#9733;</span>
+    <span>&middot; FIT GUARANTEE</span><span class="text-brand-red">&#9733;</span>
+    <span>&middot; CANCEL ANYTIME</span><span class="text-brand-red">&#9733;</span>
+    <span>&middot; SOC 2 + GDPR</span><span class="text-brand-red">&#9733;</span>
+    <span>&middot; BOOKED MEETINGS</span><span class="text-brand-red">&#9733;</span>
+    <span>&middot; NOT JUST LISTS</span><span class="text-brand-red">&#9733;</span>
+    <span>&middot; HUMAN-QUALIFIED</span><span class="text-brand-red">&#9733;</span>
+    <span>&middot; FIT GUARANTEE</span><span class="text-brand-red">&#9733;</span>
+    <span>&middot; CANCEL ANYTIME</span><span class="text-brand-red">&#9733;</span>
+    <span>&middot; SOC 2 + GDPR</span><span class="text-brand-red">&#9733;</span>
+  </div>
+</div>
+
+<!-- PILOT PROGRAMS -->
+<section id="pilots" class="bg-white py-16 md:py-20">
+  <div class="max-w-[1440px] mx-auto px-5">
+    <div class="flex items-end justify-between gap-6 mb-10">
+      <div>
+        <div class="text-[11px] tracking-[.28em] uppercase text-brand-red font-bold mb-3">&#9733; 30-Day Pilot Programs</div>
+        <h2 class="font-display text-[56px] md:text-[88px] heading-tight">PILOT<br/>PROGRAMS</h2>
+      </div>
+      <a href="#" class="hidden md:inline-block text-[12px] tracking-[.22em] uppercase font-bold border-b-2 border-brand-red pb-1 hover:text-brand-red">Compare All &rarr;</a>
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+      <!-- STARTER -->
+      <div class="pcard group block bg-white border border-brand-line">
+        <div class="relative aspect-[4/5] bg-brand-cream overflow-hidden">
+          <div class="absolute inset-0 grid place-items-center text-center px-6">
+            <div>
+              <div class="font-display text-[64px] leading-none text-brand-red">$1,490</div>
+              <div class="text-[11px] tracking-[.22em] uppercase font-bold text-brand-ink/60 mt-2">/ 30 days</div>
+            </div>
+          </div>
+          <span class="absolute top-3 left-3 bg-brand-ink text-white text-[10px] tracking-[.2em] font-bold px-2 py-1">STARTER</span>
+        </div>
+        <div class="p-4">
+          <div class="font-display text-2xl tracking-wider">SNIFF TEST</div>
+          <div class="text-xs uppercase tracking-[.18em] text-black/60 mt-1">Solo founders &middot; 1 ICP</div>
+          <ul class="mt-3 space-y-1.5 text-[13px] text-brand-ink/80">
+            <li class="flex gap-2"><span class="text-brand-red">&#10003;</span> 800 hand-picked prospects</li>
+            <li class="flex gap-2"><span class="text-brand-red">&#10003;</span> 8&ndash;12 booked meetings</li>
+            <li class="flex gap-2"><span class="text-brand-red">&#10003;</span> Email + LinkedIn</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- GROWTH (highlighted) -->
+      <div class="pcard group block bg-brand-ink text-white relative">
+        <span class="absolute -top-3 left-3 bg-brand-red text-white text-[10px] tracking-[.2em] font-bold px-2 py-1 z-10">&#9733; MOST PICKED</span>
+        <div class="relative aspect-[4/5] bg-brand-redDeep overflow-hidden grain">
+          <div class="absolute inset-0 grid place-items-center text-center px-6">
+            <div>
+              <div class="font-display text-[64px] leading-none">$3,490</div>
+              <div class="text-[11px] tracking-[.22em] uppercase font-bold text-white/70 mt-2">/ 30 days</div>
+            </div>
+          </div>
+          <span class="absolute top-3 right-3 bg-white text-brand-red text-[10px] tracking-[.2em] font-bold px-2 py-1">GROWTH</span>
+        </div>
+        <div class="p-4">
+          <div class="font-display text-2xl tracking-wider">FULL HUNT</div>
+          <div class="text-xs uppercase tracking-[.18em] text-white/60 mt-1">Seed&ndash;Series B &middot; 2 ICPs</div>
+          <ul class="mt-3 space-y-1.5 text-[13px] text-white/85">
+            <li class="flex gap-2"><span class="text-brand-red">&#10003;</span> 2,500 scored prospects</li>
+            <li class="flex gap-2"><span class="text-brand-red">&#10003;</span> 25&ndash;35 booked meetings</li>
+            <li class="flex gap-2"><span class="text-brand-red">&#10003;</span> Dedicated human SDR</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SCALE -->
+      <div class="pcard group block bg-white border border-brand-line">
+        <div class="relative aspect-[4/5] bg-brand-paper overflow-hidden">
+          <div class="absolute inset-0 grid place-items-center text-center px-6">
+            <div>
+              <div class="font-display text-[64px] leading-none text-brand-red">$6,990</div>
+              <div class="text-[11px] tracking-[.22em] uppercase font-bold text-brand-ink/60 mt-2">/ 30 days</div>
+            </div>
+          </div>
+          <span class="absolute top-3 left-3 bg-brand-ink text-white text-[10px] tracking-[.2em] font-bold px-2 py-1">SCALE</span>
+        </div>
+        <div class="p-4">
+          <div class="font-display text-2xl tracking-wider">PACK MODE</div>
+          <div class="text-xs uppercase tracking-[.18em] text-black/60 mt-1">Series B+ &middot; 3 ICPs</div>
+          <ul class="mt-3 space-y-1.5 text-[13px] text-brand-ink/80">
+            <li class="flex gap-2"><span class="text-brand-red">&#10003;</span> 6,000 scored prospects</li>
+            <li class="flex gap-2"><span class="text-brand-red">&#10003;</span> 60+ booked meetings</li>
+            <li class="flex gap-2"><span class="text-brand-red">&#10003;</span> 2 SDRs + RevOps lead</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ENTERPRISE -->
+      <div class="pcard group block bg-white border border-brand-line">
+        <div class="relative aspect-[4/5] bg-brand-cream overflow-hidden">
+          <div class="absolute inset-0 grid place-items-center text-center px-6">
+            <div>
+              <div class="font-display text-[64px] leading-none text-brand-red">CUSTOM</div>
+              <div class="text-[11px] tracking-[.22em] uppercase font-bold text-brand-ink/60 mt-2">Quarterly KPIs</div>
+            </div>
+          </div>
+          <span class="absolute top-3 left-3 bg-brand-red text-white text-[10px] tracking-[.2em] font-bold px-2 py-1">ENTERPRISE</span>
+        </div>
+        <div class="p-4">
+          <div class="font-display text-2xl tracking-wider">THE KENNEL</div>
+          <div class="text-xs uppercase tracking-[.18em] text-black/60 mt-1">$50M+ ARR &middot; Unlimited ICPs</div>
+          <ul class="mt-3 space-y-1.5 text-[13px] text-brand-ink/80">
+            <li class="flex gap-2"><span class="text-brand-red">&#10003;</span> Named-account hunting</li>
+            <li class="flex gap-2"><span class="text-brand-red">&#10003;</span> ABM + intent triggers</li>
+            <li class="flex gap-2"><span class="text-brand-red">&#10003;</span> SOC 2 + DPA</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE FETCH -->
+<section class="bg-white py-16 md:py-20">
+  <div class="max-w-[1440px] mx-auto px-5">
+    <div class="text-center mb-10">
+      <div class="text-[11px] tracking-[.28em] uppercase text-brand-red font-bold mb-3">&mdash; Who We Fetch &mdash;</div>
+      <h2 class="font-display text-[64px] md:text-[96px] heading-tight">WHAT WE FETCH</h2>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
+      <a href="#" class="pcard relative aspect-[4/5] overflow-hidden block bg-brand-paper">
+        <img src="https://placehold.co/600x750/f4eee5/cf2028?text=SaaS+FOUNDERS" class="w-full h-full object-cover" alt="">
+        <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+          <div class="font-display text-white text-3xl tracking-wider">SAAS FOUNDERS</div>
+          <div class="text-[11px] tracking-[.22em] uppercase text-white/80 mt-1">Seed&ndash;Series A &middot; ACV $24k</div>
+        </div>
+      </a>
+      <a href="#" class="pcard relative aspect-[4/5] overflow-hidden block bg-brand-cream">
+        <img src="https://placehold.co/600x750/fbe9ea/a8141b?text=HEADS+OF+REVOPS" class="w-full h-full object-cover" alt="">
+        <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+          <div class="font-display text-white text-3xl tracking-wider">HEADS OF REVOPS</div>
+          <div class="text-[11px] tracking-[.22em] uppercase text-white/80 mt-1">$50M&ndash;500M &middot; Mid-market</div>
+        </div>
+      </a>
+      <a href="#" class="pcard relative aspect-[4/5] overflow-hidden block bg-brand-paper">
+        <img src="https://placehold.co/600x750/e9e2d3/0a0708?text=MID-MARKET+CMOS" class="w-full h-full object-cover" alt="">
+        <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+          <div class="font-display text-white text-3xl tracking-wider">MID-MARKET CMOS</div>
+          <div class="text-[11px] tracking-[.22em] uppercase text-white/80 mt-1">SaaS &middot; FinTech &middot; HealthTech</div>
+        </div>
+      </a>
+      <a href="#" class="pcard relative aspect-[4/5] overflow-hidden block bg-brand-cream">
+        <img src="https://placehold.co/600x750/f1eadf/cf2028?text=PROCUREMENT+LEADS" class="w-full h-full object-cover" alt="">
+        <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
+          <div class="font-display text-white text-3xl tracking-wider">PROCUREMENT LEADS</div>
+          <div class="text-[11px] tracking-[.22em] uppercase text-white/80 mt-1">Enterprise &middot; Industrial</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- TABS: MOST BOOKED PLAYS -->
+<section class="bg-white pb-16 md:pb-20">
+  <div class="max-w-[1440px] mx-auto px-5">
+    <div class="flex items-center gap-8 border-b border-black/10 pb-3 mb-8">
+      <button class="font-display text-3xl tracking-wider tab-on">MOST BOOKED</button>
+      <button class="font-display text-3xl tracking-wider text-black/40">NEW THIS QUARTER</button>
+      <a href="#" class="ml-auto text-[12px] tracking-[.22em] uppercase font-bold hidden md:block hover:text-brand-red">See All Plays &rarr;</a>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+      <div class="pcard block">
+        <div class="aspect-square bg-brand-cream relative overflow-hidden border border-brand-line">
+          <div class="absolute inset-0 grid place-items-center text-center px-4">
+            <div>
+              <div class="font-display text-3xl text-brand-red">FUNDING</div>
+              <div class="font-display text-3xl">TRIGGER</div>
+            </div>
+          </div>
+          <span class="absolute top-3 left-3 bg-brand-red text-white text-[10px] tracking-[.2em] font-bold px-2 py-1">&#9733; HOT</span>
+        </div>
+        <div class="pt-3">
+          <div class="text-[15px] font-bold">Recently Funded SaaS</div>
+          <div class="text-xs text-black/60 mt-0.5">Hit founders within 7 days of close</div>
+          <div class="mt-1.5 flex items-center gap-3 text-[12px]">
+            <span>Reply <b>14.2%</b></span>
+            <span class="text-brand-red font-bold ml-auto">Show 82%</span>
+          </div>
+        </div>
+      </div>
+      <div class="pcard block">
+        <div class="aspect-square bg-brand-paper relative overflow-hidden border border-brand-line">
+          <div class="absolute inset-0 grid place-items-center text-center px-4">
+            <div>
+              <div class="font-display text-3xl text-brand-red">HIRE</div>
+              <div class="font-display text-3xl">SIGNAL</div>
+            </div>
+          </div>
+        </div>
+        <div class="pt-3">
+          <div class="text-[15px] font-bold">Hiring RevOps Roles</div>
+          <div class="text-xs text-black/60 mt-0.5">Job posts = admitted gap</div>
+          <div class="mt-1.5 flex items-center gap-3 text-[12px]">
+            <span>Reply <b>11.7%</b></span>
+            <span class="text-brand-red font-bold ml-auto">Show 79%</span>
+          </div>
+        </div>
+      </div>
+      <div class="pcard block">
+        <div class="aspect-square bg-brand-cream relative overflow-hidden border border-brand-line">
+          <div class="absolute inset-0 grid place-items-center text-center px-4">
+            <div>
+              <div class="font-display text-3xl text-brand-red">STACK</div>
+              <div class="font-display text-3xl">SWITCH</div>
+            </div>
+          </div>
+          <span class="absolute top-3 left-3 bg-brand-ink text-white text-[10px] tracking-[.2em] font-bold px-2 py-1">&#9733; TOP</span>
+        </div>
+        <div class="pt-3">
+          <div class="text-[15px] font-bold">Switched Off Competitor</div>
+          <div class="text-xs text-black/60 mt-0.5">Tech-install change tracking</div>
+          <div class="mt-1.5 flex items-center gap-3 text-[12px]">
+            <span>Reply <b>18.4%</b></span>
+            <span class="text-brand-red font-bold ml-auto">Show 88%</span>
+          </div>
+        </div>
+      </div>
+      <div class="pcard block">
+        <div class="aspect-square bg-brand-ink relative overflow-hidden border border-brand-ink">
+          <div class="absolute inset-0 grid place-items-center text-center px-4">
+            <div>
+              <div class="font-display text-3xl text-brand-red">CHAMPION</div>
+              <div class="font-display text-3xl text-white">MOVE</div>
+            </div>
+          </div>
+        </div>
+        <div class="pt-3">
+          <div class="text-[15px] font-bold">Buyers Who Switched Jobs</div>
+          <div class="text-xs text-black/60 mt-0.5">Old champions, new logos</div>
+          <div class="mt-1.5 flex items-center gap-3 text-[12px]">
+            <span>Reply <b>22.1%</b></span>
+            <span class="text-brand-red font-bold ml-auto">Show 91%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="cases" class="grain text-white" style="background:linear-gradient(180deg,#a8141b 0%,#7a0d12 100%);">
+  <div class="max-w-[1440px] mx-auto px-5 py-16 md:py-20">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+      <div>
+        <div class="text-[11px] tracking-[.28em] uppercase font-bold mb-3 opacity-90">&mdash; Receipts. Real Ones. &mdash;</div>
+        <h2 class="font-display text-[56px] md:text-[88px] heading-tight">CASE STUDIES<br/>WORTH A READ.</h2>
+      </div>
+      <a href="#" class="btn-ghost self-start md:self-auto">All Case Studies &rarr;</a>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
+      <figure class="relative aspect-[3/4] overflow-hidden">
+        <img src="https://placehold.co/500x650/cf2028/ffffff?text=NORTHPINE" class="w-full h-full object-cover">
+        <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+          <div class="text-[10px] tracking-[.22em] uppercase font-bold opacity-80">SaaS &middot; Series B</div>
+          <div class="font-display text-2xl tracking-wider mt-1">4.2&times; PIPELINE / 60 DAYS</div>
+          <div class="text-[11px] tracking-[.2em] uppercase opacity-80 mt-1">42 meetings &middot; $1.4M sourced</div>
+        </figcaption>
+      </figure>
+      <figure class="relative aspect-[3/4] overflow-hidden">
+        <img src="https://placehold.co/500x650/a8141b/ffffff?text=LUMEN" class="w-full h-full object-cover">
+        <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+          <div class="text-[10px] tracking-[.22em] uppercase font-bold opacity-80">FinTech &middot; Mid-market</div>
+          <div class="font-display text-2xl tracking-wider mt-1">28% REPLY FROM CFOS</div>
+          <div class="text-[11px] tracking-[.2em] uppercase opacity-80 mt-1">Earnings-date triggers</div>
+        </figcaption>
+      </figure>
+      <figure class="relative aspect-[3/4] overflow-hidden">
+        <img src="https://placehold.co/500x650/7a0d12/ffffff?text=BEACON" class="w-full h-full object-cover">
+        <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+          <div class="text-[10px] tracking-[.22em] uppercase font-bold opacity-80">HealthTech &middot; Enterprise</div>
+          <div class="font-display text-2xl tracking-wider mt-1">18 ENTERPRISE DEMOS / Q</div>
+          <div class="text-[11px] tracking-[.2em] uppercase opacity-80 mt-1">Replaced 6-person SDR team</div>
+        </figcaption>
+      </figure>
+      <figure class="relative aspect-[3/4] overflow-hidden">
+        <img src="https://placehold.co/500x650/cf2028/ffffff?text=ATLAS" class="w-full h-full object-cover">
+        <figcaption class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+          <div class="text-[10px] tracking-[.22em] uppercase font-bold opacity-80">Industrial &middot; Procurement</div>
+          <div class="font-display text-2xl tracking-wider mt-1">11 RFPS / 90 DAYS</div>
+          <div class="text-[11px] tracking-[.2em] uppercase opacity-80 mt-1">Buyers procurement missed</div>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- FAQS -->
+<section id="faq" class="bg-white py-16 md:py-20">
+  <div class="max-w-[920px] mx-auto px-5">
+    <div class="text-center mb-10">
+      <div class="text-[11px] tracking-[.28em] uppercase text-brand-red font-bold mb-3">&mdash; Things People Ask &mdash;</div>
+      <h2 class="font-display text-[56px] md:text-[88px] heading-tight">FAQs</h2>
+    </div>
+
+    <div class="divide-y divide-black/10 border-y border-black/10">
+      <details class="group py-5" open>
+        <summary class="flex items-center justify-between gap-6">
+          <span class="font-display text-xl md:text-2xl tracking-wider">HOW IS THIS DIFFERENT FROM A LEAD LIST?</span>
+          <span class="faq-icon text-brand-red text-3xl leading-none">+</span>
+        </summary>
+        <p class="mt-3 text-[14px] text-black/70 leading-7 max-w-[80ch]">
+          A lead list dumps 10,000 raw rows on you and disappears. We score, sequence, and qualify until a real human SDR confirms fit &mdash; you only see the meeting after it passes a 5-point check. Different category entirely.
+        </p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex items-center justify-between gap-6">
+          <span class="font-display text-xl md:text-2xl tracking-wider">WHAT IF A "QUALIFIED" MEETING ISN'T?</span>
+          <span class="faq-icon text-brand-red text-3xl leading-none">+</span>
+        </summary>
+        <p class="mt-3 text-[14px] text-black/70 leading-7 max-w-[80ch]">
+          Tell us within 24 hours and we replace it for free. Fit guarantee, no questions asked. We'd rather lose the credit than lose your trust.
+        </p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex items-center justify-between gap-6">
+          <span class="font-display text-xl md:text-2xl tracking-wider">DO YOU SEND FROM MY COMPANY DOMAIN?</span>
+          <span class="faq-icon text-brand-red text-3xl leading-none">+</span>
+        </summary>
+        <p class="mt-3 text-[14px] text-black/70 leading-7 max-w-[80ch]">
+          We register and warm dedicated mirror domains (yourcompany-team.com). Your primary domain stays clean of cold-outreach reputation, while replies still feel native.
+        </p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex items-center justify-between gap-6">
+          <span class="font-display text-xl md:text-2xl tracking-wider">HOW LONG UNTIL I SEE MEETINGS?</span>
+          <span class="faq-icon text-brand-red text-3xl leading-none">+</span>
+        </summary>
+        <p class="mt-3 text-[14px] text-black/70 leading-7 max-w-[80ch]">
+          7 days for setup &amp; ICP, 14 days for first sequenced meetings, steady weekly delivery from week 3 onward.
+        </p>
+      </details>
+      <details class="group py-5">
+        <summary class="flex items-center justify-between gap-6">
+          <span class="font-display text-xl md:text-2xl tracking-wider">IS THIS GDPR / CAN-SPAM COMPLIANT?</span>
+          <span class="faq-icon text-brand-red text-3xl leading-none">+</span>
+        </summary>
+        <p class="mt-3 text-[14px] text-black/70 leading-7 max-w-[80ch]">
+          Yes. Sequences honor local regulations, include legitimate-interest opt-out, and we maintain a global suppression list. Enterprise gets a signed DPA.
+        </p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<section class="grain text-white" style="background:#cf2028;">
+  <div class="max-w-[1440px] mx-auto px-5 py-12 md:py-14">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4 text-center">
+      <div>
+        <div class="font-display text-[80px] md:text-[112px] leading-none">12,400+</div>
+        <div class="text-[11px] tracking-[.28em] uppercase font-bold mt-2 opacity-90">Qualified Meetings Booked</div>
+      </div>
+      <div class="md:border-x md:border-white/25">
+        <div class="font-display text-[80px] md:text-[112px] leading-none">9 / 10</div>
+        <div class="text-[11px] tracking-[.28em] uppercase font-bold mt-2 opacity-90">Pilots That Renew</div>
+      </div>
+      <div>
+        <div class="font-display text-[80px] md:text-[112px] leading-none">4.2&times;</div>
+        <div class="text-[11px] tracking-[.28em] uppercase font-bold mt-2 opacity-90">Pipeline Lift / 60 Days</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER CTA -->
+<section class="grain text-white" style="background:#a8141b;">
+  <div class="max-w-[1440px] mx-auto px-5 py-12 md:py-14 grid md:grid-cols-12 gap-8 items-center">
+    <div class="md:col-span-5">
+      <div class="text-[11px] tracking-[.28em] uppercase font-bold mb-3 opacity-90">&mdash; The Dispatch &mdash;</div>
+      <h3 class="font-display text-[64px] md:text-[88px] heading-tight">PIPELINE TIPS,<br/>WEEKLY.</h3>
+      <p class="mt-3 text-white/85 max-w-md text-[14px] leading-relaxed">
+        One short email every Tuesday: a play we ran, a number we hit (or missed), and what we'd do differently. No fluff.
+      </p>
+    </div>
+    <form class="md:col-span-7 flex flex-col sm:flex-row gap-3" onsubmit="event.preventDefault();">
+      <input type="email" required placeholder="you@company.com"
+        class="flex-1 bg-white text-brand-ink px-5 py-4 outline-none placeholder:text-black/50 focus:ring-2 focus:ring-white"/>
+      <button type="submit" class="btn-primary" style="background:#fff;color:#cf2028;">Subscribe &rarr;</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-brand-ink text-white">
+  <div class="max-w-[1440px] mx-auto px-5 py-14 grid md:grid-cols-12 gap-10">
+    <div class="md:col-span-4">
+      <img src="/brand%20assets/AI_birdogs_logo.png" alt="AI.birdogs" class="h-14 w-auto -ml-2" />
+      <p class="mt-3 text-white/70 text-[14px] leading-relaxed max-w-sm">
+        Done-for-you outbound, powered by AI and a real human SDR team. We hunt qualified B2B meetings so your AEs can close.
+      </p>
+      <div class="mt-5 flex items-center gap-3 text-[12px] tracking-[.2em] uppercase">
+        <a href="#" class="w-9 h-9 grid place-items-center border border-white/30 hover:bg-brand-red hover:border-brand-red">LI</a>
+        <a href="#" class="w-9 h-9 grid place-items-center border border-white/30 hover:bg-brand-red hover:border-brand-red">X</a>
+        <a href="#" class="w-9 h-9 grid place-items-center border border-white/30 hover:bg-brand-red hover:border-brand-red">YT</a>
+      </div>
+    </div>
+
+    <div class="md:col-span-2">
+      <h4 class="font-display tracking-widest text-lg mb-4">PRODUCT</h4>
+      <ul class="space-y-2 text-[14px] text-white/70">
+        <li><a href="#" class="hover:text-white">How it works</a></li>
+        <li><a href="#" class="hover:text-white">Pilot programs</a></li>
+        <li><a href="#" class="hover:text-white">Plays library</a></li>
+        <li><a href="#" class="hover:text-white">Pricing</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-2">
+      <h4 class="font-display tracking-widest text-lg mb-4">RESOURCES</h4>
+      <ul class="space-y-2 text-[14px] text-white/70">
+        <li><a href="#" class="hover:text-white">Case studies</a></li>
+        <li><a href="#" class="hover:text-white">Outbound benchmarks</a></li>
+        <li><a href="#" class="hover:text-white">The dispatch</a></li>
+        <li><a href="#" class="hover:text-white">ICP scoring guide</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-2">
+      <h4 class="font-display tracking-widest text-lg mb-4">COMPANY</h4>
+      <ul class="space-y-2 text-[14px] text-white/70">
+        <li><a href="#" class="hover:text-white">About</a></li>
+        <li><a href="#" class="hover:text-white">Careers</a></li>
+        <li><a href="#" class="hover:text-white">Press</a></li>
+        <li><a href="#" class="hover:text-white">Contact</a></li>
+      </ul>
+    </div>
+    <div class="md:col-span-2">
+      <h4 class="font-display tracking-widest text-lg mb-4">LEGAL</h4>
+      <ul class="space-y-2 text-[14px] text-white/70">
+        <li><a href="#" class="hover:text-white">Privacy</a></li>
+        <li><a href="#" class="hover:text-white">Terms</a></li>
+        <li><a href="#" class="hover:text-white">DPA</a></li>
+        <li><a href="#" class="hover:text-white">Suppression list</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="max-w-[1440px] mx-auto px-5 py-4 flex flex-col md:flex-row items-center justify-between gap-3 text-[11px] tracking-[.22em] uppercase text-white/50">
+      <div>&copy; 2026 AI.birdogs &middot; Qualified B2B Lead Generation</div>
+      <div class="flex items-center gap-3">
+        <span class="px-2 py-1 border border-white/20">SOC 2</span>
+        <span class="px-2 py-1 border border-white/20">GDPR</span>
+        <span class="px-2 py-1 border border-white/20">CCPA</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- OUTRO BIG TAGLINE -->
+<section class="bg-white overflow-hidden border-t border-black/5">
+  <div class="max-w-[1440px] mx-auto px-5 py-14 md:py-20">
+    <div class="font-display outro heading-tight text-brand-ink">GO<br/><span class="text-brand-red">FETCH.</span></div>
+  </div>
+</section>
+
+<script type="module">
+  import * as THREE from 'three';
+
+  const host = document.getElementById('hero-dots');
+  if (host) {
+    const SEPARATION = 150;
+    const AMOUNTX = 40;
+    const AMOUNTY = 60;
+
+    const scene = new THREE.Scene();
+
+    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setClearColor(0x000000, 0);
+    host.appendChild(renderer.domElement);
+    Object.assign(renderer.domElement.style, { width: '100%', height: '100%', display: 'block' });
+
+    const getSize = () => {
+      const rect = host.getBoundingClientRect();
+      return { w: Math.max(1, rect.width), h: Math.max(1, rect.height) };
+    };
+
+    let { w, h } = getSize();
+    const camera = new THREE.PerspectiveCamera(60, w / h, 1, 10000);
+    camera.position.set(0, 355, 1220);
+    camera.lookAt(0, 0, 0);
+
+    const positions = [];
+    const colors = [];
+    for (let ix = 0; ix < AMOUNTX; ix++) {
+      for (let iy = 0; iy < AMOUNTY; iy++) {
+        const x = ix * SEPARATION - (AMOUNTX * SEPARATION) / 2;
+        const z = iy * SEPARATION - (AMOUNTY * SEPARATION) / 2;
+        positions.push(x, 0, z);
+        // off-white cream dots, soft against the red gradient
+        colors.push(1.0, 0.96, 0.90);
+      }
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+    geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+
+    const material = new THREE.PointsMaterial({
+      size: 8,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.85,
+      sizeAttenuation: true,
+    });
+
+    const points = new THREE.Points(geometry, material);
+    scene.add(points);
+
+    const resize = () => {
+      const s = getSize();
+      w = s.w; h = s.h;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    };
+    resize();
+
+    const ro = new ResizeObserver(resize);
+    ro.observe(host);
+
+    let count = 0;
+    const posAttr = geometry.attributes.position;
+    const arr = posAttr.array;
+
+    const tick = () => {
+      let i = 0;
+      for (let ix = 0; ix < AMOUNTX; ix++) {
+        for (let iy = 0; iy < AMOUNTY; iy++) {
+          arr[i * 3 + 1] =
+            Math.sin((ix + count) * 0.3) * 50 +
+            Math.sin((iy + count) * 0.5) * 50;
+          i++;
+        }
+      }
+      posAttr.needsUpdate = true;
+      renderer.render(scene, camera);
+      count += 0.1;
+      requestAnimationFrame(tick);
+    };
+    tick();
+  }
+</script>
+
+</body>
+</html>
